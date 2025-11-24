@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Media Player</title>
+    <title>Media Player - One Agent</title>
     <style>
         * {
             box-sizing: border-box;
@@ -13,80 +13,84 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #1a1a2e;
-            color: #eee;
+            background: #0a0e27;
+            color: #e0e0e0;
             height: 100vh;
             display: flex;
+            flex-direction: column;
             overflow: hidden;
         }
 
-        /* Sidebar - Folder Tree */
-        .sidebar {
-            width: 300px;
-            background: #16213e;
-            border-right: 1px solid #0f3460;
+        /* Header */
+        .header {
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            text-align: center;
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .header .subtitle {
+            font-size: 12px;
+            color: #a0c4ff;
+            margin-top: 5px;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Library Sidebar */
+        .library {
+            width: 280px;
+            background: #14182b;
+            border-right: 1px solid #1e3c72;
             display: flex;
             flex-direction: column;
-            height: 100vh;
-        }
-
-        .sidebar-header {
-            padding: 15px;
-            border-bottom: 1px solid #0f3460;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .sidebar-header h2 {
-            font-size: 16px;
-        }
-
-        .sidebar-actions {
-            display: flex;
-            gap: 8px;
-        }
-
-        .sidebar-actions button {
-            background: #0f3460;
-            border: none;
-            color: #eee;
-            padding: 6px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        .sidebar-actions button:hover {
-            background: #e94560;
-        }
-
-        .folder-tree {
-            flex: 1;
             overflow-y: auto;
-            padding: 10px;
+        }
+
+        .library-header {
+            padding: 15px;
+            background: #1a1f3a;
+            border-bottom: 1px solid #1e3c72;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a0c4ff;
         }
 
         .folder, .file {
-            padding: 8px 12px;
+            padding: 10px 15px;
             cursor: pointer;
-            border-radius: 4px;
-            margin: 2px 0;
+            border-bottom: 1px solid #1a1f3a;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            transition: all 0.2s;
         }
 
         .folder:hover, .file:hover {
-            background: #0f3460;
+            background: #1a1f3a;
+            padding-left: 20px;
         }
 
-        .folder.selected, .file.selected {
-            background: #e94560;
+        .file.active {
+            background: #1e3c72;
+            border-left: 3px solid #4a90e2;
         }
 
         .folder-content {
-            margin-left: 20px;
+            margin-left: 15px;
         }
 
         .folder-icon::before {
@@ -110,237 +114,246 @@
             flex: 1;
             display: flex;
             flex-direction: column;
-            height: 100vh;
-        }
-
-        /* URL Capture Bar */
-        .url-bar {
-            padding: 15px;
-            background: #16213e;
-            border-bottom: 1px solid #0f3460;
-            display: flex;
-            gap: 10px;
-        }
-
-        .url-bar input {
-            flex: 1;
-            padding: 10px 15px;
-            border: 1px solid #0f3460;
-            border-radius: 4px;
-            background: #1a1a2e;
-            color: #eee;
-            font-size: 14px;
-        }
-
-        .url-bar button {
-            padding: 10px 20px;
-            background: #e94560;
-            border: none;
-            border-radius: 4px;
-            color: #fff;
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .url-bar button:hover {
-            background: #ff6b6b;
+            background: #0f1729;
         }
 
         /* Player Area */
-        .player-container {
+        .player-area {
             flex: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            background: #0f0f1a;
+            padding: 40px;
+            position: relative;
         }
 
         #videoPlayer, #audioPlayer {
             max-width: 100%;
-            max-height: 70vh;
-            border-radius: 8px;
+            max-height: 60vh;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
         }
 
         #audioPlayer {
             width: 100%;
-            max-width: 600px;
+            max-width: 700px;
         }
 
         .now-playing {
-            margin-top: 15px;
-            font-size: 18px;
+            margin-top: 25px;
             text-align: center;
         }
 
-        .no-media {
-            color: #666;
+        .now-playing .title {
             font-size: 24px;
+            font-weight: 300;
+            color: #fff;
+            margin-bottom: 5px;
         }
 
-        /* Playlist Panel */
-        .playlist-panel {
-            background: #16213e;
-            border-top: 1px solid #0f3460;
-            max-height: 200px;
+        .now-playing .info {
+            font-size: 14px;
+            color: #7799cc;
+        }
+
+        .placeholder {
+            text-align: center;
+            color: #4a5568;
+        }
+
+        .placeholder .icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        .placeholder .text {
+            font-size: 18px;
+        }
+
+        .placeholder .hint {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* Agent Interface */
+        .agent-interface {
+            background: #14182b;
+            border-top: 2px solid #1e3c72;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .agent-response {
+            max-height: 120px;
             overflow-y: auto;
+            padding: 15px 20px;
+            border-bottom: 1px solid #1e3c72;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #a0c4ff;
+            background: #0f1320;
+        }
+
+        .agent-response:empty {
+            display: none;
+        }
+
+        .agent-input-area {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        .agent-indicator {
+            font-size: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .agent-input {
+            flex: 1;
+            background: #1a1f3a;
+            border: 2px solid #1e3c72;
+            color: #e0e0e0;
+            padding: 15px 20px;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .agent-input:focus {
+            border-color: #4a90e2;
+            background: #1e2340;
+        }
+
+        .agent-input::placeholder {
+            color: #606580;
+        }
+
+        /* Playlist */
+        .playlist {
+            background: #14182b;
+            max-height: 150px;
+            overflow-y: auto;
+            border-top: 1px solid #1e3c72;
         }
 
         .playlist-header {
-            padding: 10px 15px;
-            font-weight: 600;
-            border-bottom: 1px solid #0f3460;
+            padding: 10px 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7799cc;
+            background: #0f1320;
             display: flex;
             justify-content: space-between;
         }
 
         .playlist-item {
-            padding: 10px 15px;
+            padding: 12px 20px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid #0f3460;
+            gap: 12px;
+            border-bottom: 1px solid #1a1f3a;
+            transition: all 0.2s;
         }
 
         .playlist-item:hover {
-            background: #0f3460;
+            background: #1a1f3a;
+            padding-left: 25px;
         }
 
         .playlist-item.active {
-            background: #e94560;
+            background: #1e3c72;
+            border-left: 3px solid #4a90e2;
         }
 
-        .playlist-item .duration {
-            margin-left: auto;
-            color: #888;
-            font-size: 12px;
-        }
-
-        /* Hidden elements */
         .hidden {
             display: none !important;
         }
 
-        /* Modal */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
 
-        .modal-content {
-            background: #16213e;
-            padding: 20px;
-            border-radius: 8px;
-            width: 400px;
+        ::-webkit-scrollbar-track {
+            background: #0a0e27;
         }
 
-        .modal-content h3 {
-            margin-bottom: 15px;
-        }
-
-        .modal-content input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #0f3460;
+        ::-webkit-scrollbar-thumb {
+            background: #1e3c72;
             border-radius: 4px;
-            background: #1a1a2e;
-            color: #eee;
         }
 
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-
-        .modal-actions button {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .btn-cancel {
-            background: #666;
-            color: #fff;
-        }
-
-        .btn-confirm {
-            background: #e94560;
-            color: #fff;
-        }
-
-        /* Status messages */
-        .status {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            padding: 15px 20px;
-            background: #16213e;
-            border-radius: 8px;
-            border: 1px solid #0f3460;
-            z-index: 1001;
-        }
-
-        .status.success {
-            border-color: #4caf50;
-        }
-
-        .status.error {
-            border-color: #f44336;
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a90e2;
         }
     </style>
 </head>
 <body>
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="sidebar-header">
-            <h2>Library</h2>
-            <div class="sidebar-actions">
-                <button onclick="createFolder()">+ Folder</button>
-                <button onclick="addFiles()">+ Files</button>
-            </div>
-        </div>
-        <div class="folder-tree" id="folderTree">
-            <!-- Dynamic content -->
-        </div>
+    <!-- Header -->
+    <div class="header">
+        <h1>ONE AGENT MEDIA</h1>
+        <div class="subtitle">Tell me what you want to play</div>
     </div>
 
-    <!-- Main Content -->
-    <div class="main">
-        <!-- URL Capture Bar -->
-        <div class="url-bar">
-            <input type="text" id="urlInput" placeholder="Paste URL to capture media (YouTube, etc.)">
-            <button onclick="captureUrl()">Capture</button>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Library -->
+        <div class="library">
+            <div class="library-header">Library</div>
+            <div id="folderTree"></div>
         </div>
 
-        <!-- Player -->
-        <div class="player-container">
-            <video id="videoPlayer" class="hidden" controls></video>
-            <audio id="audioPlayer" class="hidden" controls></audio>
-            <div id="noMedia" class="no-media">Drop files or select from library</div>
-            <div class="now-playing" id="nowPlaying"></div>
-        </div>
-
-        <!-- Playlist -->
-        <div class="playlist-panel">
-            <div class="playlist-header">
-                <span>Current Playlist</span>
-                <span id="playlistCount">0 items</span>
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Player Area -->
+            <div class="player-area">
+                <div id="placeholder" class="placeholder">
+                    <div class="icon">🎵</div>
+                    <div class="text">Talk to the Agent</div>
+                    <div class="hint">Try: "add files", "play rock", "capture [url]", "next"</div>
+                </div>
+                <video id="videoPlayer" class="hidden" controls></video>
+                <audio id="audioPlayer" class="hidden" controls></audio>
+                <div class="now-playing hidden" id="nowPlaying">
+                    <div class="title" id="trackTitle"></div>
+                    <div class="info" id="trackInfo"></div>
+                </div>
             </div>
-            <div id="playlistItems">
-                <!-- Dynamic content -->
+
+            <!-- Playlist -->
+            <div class="playlist">
+                <div class="playlist-header">
+                    <span>Queue</span>
+                    <span id="playlistCount">0</span>
+                </div>
+                <div id="playlistItems"></div>
+            </div>
+
+            <!-- Agent Interface -->
+            <div class="agent-interface">
+                <div id="agentResponse" class="agent-response"></div>
+                <div class="agent-input-area">
+                    <div class="agent-indicator">🤖</div>
+                    <input
+                        type="text"
+                        id="agentInput"
+                        class="agent-input"
+                        placeholder="Tell me what to do... (add files, play song, capture url, create folder, next, pause)"
+                        autocomplete="off"
+                    >
+                </div>
             </div>
         </div>
     </div>
@@ -351,104 +364,177 @@
     <script>
         // State
         let library = JSON.parse(localStorage.getItem('mediaLibrary')) || {
-            folders: [
-                { id: 'root', name: 'My Media', parent: null, open: true }
-            ],
+            folders: [{ id: 'root', name: 'My Media', parent: null, open: true }],
             files: []
         };
         let playlist = [];
         let currentIndex = -1;
-        let cachedMedia = JSON.parse(localStorage.getItem('cachedMedia')) || {};
 
         // DOM Elements
         const videoPlayer = document.getElementById('videoPlayer');
         const audioPlayer = document.getElementById('audioPlayer');
-        const noMedia = document.getElementById('noMedia');
+        const placeholder = document.getElementById('placeholder');
         const folderTree = document.getElementById('folderTree');
         const playlistItems = document.getElementById('playlistItems');
         const playlistCount = document.getElementById('playlistCount');
         const nowPlaying = document.getElementById('nowPlaying');
+        const trackTitle = document.getElementById('trackTitle');
+        const trackInfo = document.getElementById('trackInfo');
         const fileInput = document.getElementById('fileInput');
-        const urlInput = document.getElementById('urlInput');
+        const agentInput = document.getElementById('agentInput');
+        const agentResponse = document.getElementById('agentResponse');
 
         // Initialize
         renderFolderTree();
         setupDragDrop();
         setupPlayerEvents();
+        setupAgent();
 
-        // Render folder tree
-        function renderFolderTree() {
-            folderTree.innerHTML = renderFolder('root');
+        // Agent Command Processing
+        function setupAgent() {
+            agentInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const command = agentInput.value.trim();
+                    if (command) {
+                        processCommand(command);
+                        agentInput.value = '';
+                    }
+                }
+            });
         }
 
-        function renderFolder(folderId, depth = 0) {
-            const folder = library.folders.find(f => f.id === folderId);
-            if (!folder) return '';
+        async function processCommand(command) {
+            const cmd = command.toLowerCase();
 
-            const childFolders = library.folders.filter(f => f.parent === folderId);
-            const childFiles = library.files.filter(f => f.folderId === folderId);
-
-            let html = '';
-
-            if (folderId !== 'root' || true) {
-                html += `<div class="folder ${folder.open ? 'open' : ''}" data-id="${folder.id}" onclick="toggleFolder('${folder.id}')">
-                    <span class="folder-icon"></span>
-                    <span>${folder.name}</span>
-                </div>`;
+            // Add files
+            if (cmd.includes('add file') || cmd.includes('add song') || cmd.includes('add video') || cmd.includes('import')) {
+                fileInput.click();
+                respond('Opening file picker...');
+                return;
             }
 
-            if (folder.open) {
-                html += `<div class="folder-content">`;
-
-                childFolders.forEach(child => {
-                    html += renderFolder(child.id, depth + 1);
-                });
-
-                childFiles.forEach(file => {
-                    const isVideo = file.type.startsWith('video');
-                    html += `<div class="file ${isVideo ? 'video' : ''}" data-id="${file.id}" onclick="playFile('${file.id}')" ondblclick="addToPlaylist('${file.id}')">
-                        <span class="file-icon"></span>
-                        <span>${file.name}</span>
-                    </div>`;
-                });
-
-                html += `</div>`;
+            // Create folder
+            if (cmd.includes('create folder') || cmd.includes('new folder') || cmd.includes('make folder')) {
+                const match = command.match(/(?:create|new|make)\s+folder\s+(.+)/i);
+                const folderName = match ? match[1].trim() : null;
+                if (folderName) {
+                    createFolder(folderName);
+                    respond(`Created folder "${folderName}"`);
+                } else {
+                    respond('Please specify folder name: "create folder [name]"');
+                }
+                return;
             }
 
-            return html;
-        }
-
-        function toggleFolder(folderId) {
-            const folder = library.folders.find(f => f.id === folderId);
-            if (folder) {
-                folder.open = !folder.open;
-                saveLibrary();
-                renderFolderTree();
+            // Capture URL
+            if (cmd.includes('capture') || cmd.includes('download') || cmd.includes('http')) {
+                const urlMatch = command.match(/(https?:\/\/[^\s]+)/i);
+                if (urlMatch) {
+                    await captureUrl(urlMatch[1]);
+                } else {
+                    respond('Please provide a URL: "capture [url]"');
+                }
+                return;
             }
-        }
 
-        // Create folder
-        function createFolder() {
-            const name = prompt('Folder name:');
-            if (name) {
-                library.folders.push({
-                    id: 'folder_' + Date.now(),
-                    name: name,
-                    parent: 'root',
-                    open: false
-                });
-                saveLibrary();
-                renderFolderTree();
+            // Playback controls
+            if (cmd === 'play' || cmd === 'resume') {
+                const player = getCurrentPlayer();
+                if (player) {
+                    player.play();
+                    respond('Playing...');
+                } else if (playlist.length > 0) {
+                    playFromPlaylist(0);
+                } else {
+                    respond('No media to play');
+                }
+                return;
             }
+
+            if (cmd === 'pause' || cmd === 'stop') {
+                const player = getCurrentPlayer();
+                if (player) {
+                    player.pause();
+                    respond('Paused');
+                }
+                return;
+            }
+
+            if (cmd === 'next' || cmd === 'skip') {
+                playNext();
+                respond('Next track');
+                return;
+            }
+
+            if (cmd === 'previous' || cmd === 'prev' || cmd === 'back') {
+                playPrevious();
+                respond('Previous track');
+                return;
+            }
+
+            // Play specific file
+            if (cmd.includes('play ')) {
+                const query = command.substring(command.toLowerCase().indexOf('play ') + 5).trim();
+                const file = library.files.find(f =>
+                    f.name.toLowerCase().includes(query)
+                );
+                if (file) {
+                    playFile(file.id);
+                    respond(`Playing "${file.name}"`);
+                } else {
+                    respond(`Couldn't find "${query}"`);
+                }
+                return;
+            }
+
+            // List files
+            if (cmd.includes('list') || cmd.includes('show files') || cmd === 'files') {
+                if (library.files.length === 0) {
+                    respond('No files in library');
+                } else {
+                    const list = library.files.slice(0, 5).map(f => f.name).join(', ');
+                    respond(`Files: ${list}${library.files.length > 5 ? '...' : ''}`);
+                }
+                return;
+            }
+
+            // Clear playlist
+            if (cmd.includes('clear playlist') || cmd.includes('clear queue')) {
+                playlist = [];
+                currentIndex = -1;
+                renderPlaylist();
+                respond('Playlist cleared');
+                return;
+            }
+
+            // Help
+            if (cmd.includes('help') || cmd === '?') {
+                respond('Commands: add files | create folder [name] | capture [url] | play [name] | pause | next | previous | list | clear playlist');
+                return;
+            }
+
+            // Default
+            respond(`I don't understand "${command}". Type "help" for commands.`);
         }
 
-        // Add files
-        function addFiles() {
-            fileInput.click();
+        function respond(message) {
+            agentResponse.textContent = message;
+            setTimeout(() => {
+                agentResponse.textContent = '';
+            }, 4000);
         }
 
+        function getCurrentPlayer() {
+            if (!videoPlayer.classList.contains('hidden')) return videoPlayer;
+            if (!audioPlayer.classList.contains('hidden')) return audioPlayer;
+            return null;
+        }
+
+        // File handling
         fileInput.addEventListener('change', (e) => {
-            handleFiles(e.target.files);
+            const files = e.target.files;
+            handleFiles(files);
+            respond(`Added ${files.length} file(s)`);
             fileInput.value = '';
         });
 
@@ -463,7 +549,6 @@
                     size: file.size
                 };
 
-                // Store file data for persistence
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     fileData.dataUrl = e.target.result;
@@ -485,8 +570,70 @@
                 e.preventDefault();
                 if (e.dataTransfer.files.length) {
                     handleFiles(e.dataTransfer.files);
+                    respond(`Added ${e.dataTransfer.files.length} file(s) via drag & drop`);
                 }
             });
+        }
+
+        // Folder management
+        function createFolder(name) {
+            library.folders.push({
+                id: 'folder_' + Date.now(),
+                name: name,
+                parent: 'root',
+                open: false
+            });
+            saveLibrary();
+            renderFolderTree();
+        }
+
+        function toggleFolder(folderId) {
+            const folder = library.folders.find(f => f.id === folderId);
+            if (folder) {
+                folder.open = !folder.open;
+                saveLibrary();
+                renderFolderTree();
+            }
+        }
+
+        // Render folder tree
+        function renderFolderTree() {
+            folderTree.innerHTML = renderFolder('root');
+        }
+
+        function renderFolder(folderId) {
+            const folder = library.folders.find(f => f.id === folderId);
+            if (!folder) return '';
+
+            const childFolders = library.folders.filter(f => f.parent === folderId);
+            const childFiles = library.files.filter(f => f.folderId === folderId);
+
+            let html = '';
+
+            if (folderId !== 'root' || true) {
+                html += `<div class="folder ${folder.open ? 'open' : ''}" onclick="toggleFolder('${folder.id}')">
+                    <span class="folder-icon"></span>
+                    <span>${folder.name}</span>
+                </div>`;
+            }
+
+            if (folder.open) {
+                html += `<div class="folder-content">`;
+                childFolders.forEach(child => {
+                    html += renderFolder(child.id);
+                });
+                childFiles.forEach(file => {
+                    const isVideo = file.type.startsWith('video');
+                    const active = playlist[currentIndex]?.id === file.id ? 'active' : '';
+                    html += `<div class="file ${isVideo ? 'video' : ''} ${active}" onclick="playFile('${file.id}')">
+                        <span class="file-icon"></span>
+                        <span>${file.name}</span>
+                    </div>`;
+                });
+                html += `</div>`;
+            }
+
+            return html;
         }
 
         // Play file
@@ -511,29 +658,22 @@
                 audioPlayer.play();
             }
 
-            noMedia.classList.add('hidden');
-            nowPlaying.textContent = file.name;
+            placeholder.classList.add('hidden');
+            nowPlaying.classList.remove('hidden');
+            trackTitle.textContent = file.name;
+            trackInfo.textContent = isVideo ? 'Video' : 'Audio';
 
-            // Add to playlist if not already there
             if (!playlist.find(p => p.id === file.id)) {
                 playlist.push(file);
                 currentIndex = playlist.length - 1;
-                renderPlaylist();
             } else {
                 currentIndex = playlist.findIndex(p => p.id === file.id);
-                renderPlaylist();
             }
+            renderPlaylist();
+            renderFolderTree();
         }
 
-        // Playlist management
-        function addToPlaylist(fileId) {
-            const file = library.files.find(f => f.id === fileId);
-            if (file && !playlist.find(p => p.id === file.id)) {
-                playlist.push(file);
-                renderPlaylist();
-            }
-        }
-
+        // Playlist
         function renderPlaylist() {
             playlistItems.innerHTML = playlist.map((file, index) => `
                 <div class="playlist-item ${index === currentIndex ? 'active' : ''}" onclick="playFromPlaylist(${index})">
@@ -541,7 +681,7 @@
                     <span>${file.name}</span>
                 </div>
             `).join('');
-            playlistCount.textContent = `${playlist.length} items`;
+            playlistCount.textContent = `${playlist.length}`;
         }
 
         function playFromPlaylist(index) {
@@ -563,22 +703,16 @@
             }
         }
 
-        // Player events
         function setupPlayerEvents() {
             videoPlayer.addEventListener('ended', playNext);
             audioPlayer.addEventListener('ended', playNext);
         }
 
         // URL Capture
-        async function captureUrl() {
-            const url = urlInput.value.trim();
-            if (!url) return;
-
-            showStatus('Capturing media...', 'info');
+        async function captureUrl(url) {
+            respond('Capturing media from URL...');
 
             try {
-                // For demo purposes, create a reference to the URL
-                // In production, you'd use a backend service to download
                 const mediaInfo = {
                     id: 'captured_' + Date.now(),
                     name: extractFilename(url),
@@ -589,7 +723,6 @@
                     cached: false
                 };
 
-                // Try to fetch and cache the media
                 try {
                     const response = await fetch(url, { mode: 'cors' });
                     if (response.ok) {
@@ -597,13 +730,8 @@
                         mediaInfo.dataUrl = URL.createObjectURL(blob);
                         mediaInfo.type = blob.type || mediaInfo.type;
                         mediaInfo.cached = true;
-
-                        // Store in IndexedDB for persistence
-                        await cacheMediaBlob(mediaInfo.id, blob);
                     }
                 } catch (fetchError) {
-                    // CORS blocked - store URL reference only
-                    console.log('Could not cache (CORS):', fetchError);
                     mediaInfo.dataUrl = url;
                 }
 
@@ -611,10 +739,9 @@
                 saveLibrary();
                 renderFolderTree();
 
-                urlInput.value = '';
-                showStatus(mediaInfo.cached ? 'Media captured and cached!' : 'Media added (streaming only)', 'success');
+                respond(mediaInfo.cached ? 'Media captured and cached!' : 'Media added (streaming)');
             } catch (error) {
-                showStatus('Failed to capture: ' + error.message, 'error');
+                respond('Failed to capture: ' + error.message);
             }
         }
 
@@ -622,69 +749,24 @@
             try {
                 const pathname = new URL(url).pathname;
                 const filename = pathname.split('/').pop();
-                return filename || 'Captured Media ' + new Date().toLocaleString();
+                return filename || 'Captured ' + new Date().toLocaleString();
             } catch {
-                return 'Captured Media ' + new Date().toLocaleString();
+                return 'Captured ' + new Date().toLocaleString();
             }
         }
 
         function guessMediaType(url) {
             const ext = url.split('.').pop().toLowerCase().split('?')[0];
             const videoExts = ['mp4', 'webm', 'ogg', 'mov', 'avi', 'mkv'];
-            const audioExts = ['mp3', 'wav', 'flac', 'aac', 'm4a', 'ogg'];
+            const audioExts = ['mp3', 'wav', 'flac', 'aac', 'm4a'];
 
             if (videoExts.includes(ext)) return 'video/' + ext;
             if (audioExts.includes(ext)) return 'audio/' + ext;
-
-            // Default to video for unknown
             return 'video/mp4';
         }
 
-        // IndexedDB for media caching
-        async function cacheMediaBlob(id, blob) {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open('MediaCache', 1);
-
-                request.onerror = () => reject(request.error);
-
-                request.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains('media')) {
-                        db.createObjectStore('media', { keyPath: 'id' });
-                    }
-                };
-
-                request.onsuccess = (e) => {
-                    const db = e.target.result;
-                    const tx = db.transaction('media', 'readwrite');
-                    const store = tx.objectStore('media');
-                    store.put({ id, blob });
-                    tx.oncomplete = () => resolve();
-                    tx.onerror = () => reject(tx.error);
-                };
-            });
-        }
-
-        async function getCachedMedia(id) {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open('MediaCache', 1);
-
-                request.onerror = () => reject(request.error);
-
-                request.onsuccess = (e) => {
-                    const db = e.target.result;
-                    const tx = db.transaction('media', 'readonly');
-                    const store = tx.objectStore('media');
-                    const getRequest = store.get(id);
-                    getRequest.onsuccess = () => resolve(getRequest.result?.blob);
-                    getRequest.onerror = () => reject(getRequest.error);
-                };
-            });
-        }
-
-        // Save/Load library
+        // Storage
         function saveLibrary() {
-            // Don't save dataUrls to localStorage (too large)
             const toSave = {
                 folders: library.folders,
                 files: library.files.map(f => ({
@@ -696,37 +778,23 @@
             localStorage.setItem('mediaLibrary', JSON.stringify(toSave));
         }
 
-        // Status messages
-        function showStatus(message, type) {
-            const existing = document.querySelector('.status');
-            if (existing) existing.remove();
-
-            const status = document.createElement('div');
-            status.className = `status ${type}`;
-            status.textContent = message;
-            document.body.appendChild(status);
-
-            setTimeout(() => status.remove(), 3000);
-        }
-
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
-            if (e.target.tagName === 'INPUT') return;
+            if (e.target === agentInput) return;
 
             switch(e.code) {
                 case 'Space':
                     e.preventDefault();
-                    const player = videoPlayer.classList.contains('hidden') ? audioPlayer : videoPlayer;
-                    player.paused ? player.play() : player.pause();
-                    break;
-                case 'ArrowRight':
-                    if (e.ctrlKey) playNext();
-                    break;
-                case 'ArrowLeft':
-                    if (e.ctrlKey) playPrevious();
+                    const player = getCurrentPlayer();
+                    if (player) {
+                        player.paused ? player.play() : player.pause();
+                    }
                     break;
             }
         });
+
+        // Focus on agent input
+        agentInput.focus();
     </script>
 </body>
 </html>
